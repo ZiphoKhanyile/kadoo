@@ -1,0 +1,868 @@
+/* ==========================================================================
+   KADOO — GLOBAL LIGHT STYLE SYSTEM
+   Colors/fonts sourced from Kadoo_Brand_Guidelines.docx v1.0, July 2026.
+   Variable names kept as they were pre-rebrand (renamed from --spotify- to
+   --kadoo- and recolored) so every page's existing CSS keeps working
+   without needing every individual rule rewritten — only the palette
+   changed at the source.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500&display=swap');
+
+:root {
+  /* Colors — Kadoo palette */
+  --kadoo-emerald: #1D9E75;
+  --kadoo-emerald-hover: #17825F;
+  --kadoo-gold: #C9A961;
+  --kadoo-navy: #0C2340;             /* reserved — badges/pricing highlights only, not core layout */
+  --kadoo-deep-forest: #0B3D2E;      /* headings, nav bar, footer */
+  --kadoo-bg: #F5F1E8;              /* Cream — primary app background */
+  --kadoo-surface-1: #FFFFFF;       /* card surfaces */
+  --kadoo-surface-2: #EDE7D8;       /* hover/subtle fill */
+  --kadoo-surface-3: #E5DFCE;       /* active/focus fill */
+  --kadoo-border: #E2DCCB;
+  --kadoo-text: #1F2937;            /* Charcoal — primary text */
+  --kadoo-muted: #6B7280;           /* Slate Gray — secondary text */
+  --kadoo-error: #C0392B;
+
+  /* Shadows — softened for a light surface instead of dark */
+  --shadow-card: 0 2px 8px rgba(11, 61, 46, 0.08);
+  --shadow-elevated: 0 8px 32px rgba(11, 61, 46, 0.14);
+  --shadow-now-playing: 0 16px 48px rgba(11, 61, 46, 0.22);
+
+  /* Radius */
+  --kadoo-radius-sm: 4px;
+  --kadoo-radius-md: 8px;
+  --kadoo-radius-lg: 12px;
+  --kadoo-radius-pill: 9999px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 100ms;
+  --duration-base: 200ms;
+
+  /* Nav height */
+  --nav-height: 64px;
+}
+
+/* ── Base Styles ── */
+html {
+  background-color: var(--kadoo-bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--kadoo-bg);
+  color: var(--kadoo-text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Focus visible — accessibility */
+:focus-visible {
+  outline: 2px solid var(--kadoo-emerald);
+  outline-offset: 2px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--kadoo-emerald);
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--kadoo-emerald-hover);
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--kadoo-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--kadoo-surface-3);
+  border-radius: 6px;
+  border: 2px solid var(--kadoo-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kadoo-muted);
+}
+
+/* ── Topbar (Navbar) — full-width bar, Deep Forest per brand guidelines
+   ("Deep Forest — headings, nav bar, footer"). Previously a floating white
+   pill: full width now, spans edge-to-edge like a standard site header, and
+   uses the brand's actual nav-bar color instead of white. ── */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: var(--nav-height, 64px);
+  padding: 0 24px;
+  background: var(--kadoo-deep-forest, #0B3D2E);
+  border: none;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.08);
+  box-shadow: 0 2px 12px rgba(11, 61, 46, 0.18);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Logo tile — Emerald rounded-square, reads clearly against Deep Forest. */
+.logo-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--kadoo-emerald);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 32px;
+  transition: opacity 150ms ease;
+}
+
+.logo-circle:hover {
+  opacity: 0.85;
+}
+
+.logo-circle img {
+  height: 20px;
+  width: auto;
+}
+
+/* Legacy .logo alias — keep for non-breaking compatibility */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Nav links group */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+}
+
+/* Nav items — Cream text at reduced opacity by default, full Cream +
+   Emerald icon on hover/active, matching the Admin sidebar's language so
+   the two feel like the same product. */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(245, 241, 232, 0.72);
+  text-decoration: none;
+  transition: color 150ms ease;
+  position: relative;
+  background: transparent;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.nav-link svg {
+  color: rgba(245, 241, 232, 0.72);
+  transition: color 150ms ease;
+  flex-shrink: 0;
+}
+
+.nav-link:hover,
+.nav-link:hover svg {
+  color: var(--kadoo-bg);
+}
+
+/* Active state */
+.nav-link.active {
+  color: var(--kadoo-bg);
+  background: transparent;
+}
+
+.nav-link.active svg {
+  color: var(--kadoo-emerald);
+}
+
+/* Active indicator — Emerald dot beneath the link */
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--kadoo-emerald);
+  border-radius: 9999px;
+}
+
+/* Right side user area */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* User pill — link wrapper */
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 4px 10px 4px 4px;
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+
+.user-pill:hover {
+  background: rgba(245, 241, 232, 0.08);
+}
+
+/* Avatar — Emerald bg, Cream initials */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--kadoo-emerald);
+  color: var(--kadoo-bg);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+/* User name — Cream against Deep Forest */
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--kadoo-bg);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Sign Out button — Cream outline on Deep Forest */
+.btn-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 241, 232, 0.28);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(245, 241, 232, 0.85);
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.btn-signout svg {
+  color: rgba(245, 241, 232, 0.85);
+  transition: color 150ms ease;
+}
+
+.btn-signout:hover {
+  border-color: var(--kadoo-emerald);
+  color: var(--kadoo-bg);
+  background: rgba(29, 158, 117, 0.14);
+}
+
+.btn-signout:hover svg {
+  color: var(--kadoo-emerald);
+}
+
+.btn-signout:active {
+  transform: scale(0.97);
+}
+
+/* Hamburger button */
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--kadoo-bg);
+  border-radius: var(--kadoo-radius-md);
+  transition: background var(--duration-base) var(--ease-standard);
+}
+
+.hamburger:hover {
+  background: rgba(245, 241, 232, 0.1);
+}
+
+/* ── Notification Bell ── */
+.notif-bell-wrap {
+  position: relative;
+}
+
+.notif-bell-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  width: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: rgba(245, 241, 232, 0.85);
+  border-radius: 50%;
+  position: relative;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.notif-bell-btn:hover {
+  background: rgba(245, 241, 232, 0.1);
+  color: var(--kadoo-bg);
+}
+
+.notif-bell-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--kadoo-error);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -8px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: var(--kadoo-surface-1);
+  border: 1px solid var(--kadoo-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+  z-index: 1100;
+}
+
+.notif-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--kadoo-border);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--kadoo-text);
+}
+
+.notif-mark-all {
+  background: none;
+  border: none;
+  color: var(--kadoo-emerald);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.notif-dropdown-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.notif-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--kadoo-muted);
+  font-size: 13px;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.05);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+  position: relative;
+}
+
+.notif-item:hover {
+  background: var(--kadoo-surface-2);
+}
+
+.notif-item.unread {
+  background: rgba(29, 158, 117, 0.05);
+}
+
+.notif-item-icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notif-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.notif-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kadoo-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notif-item-sub {
+  font-size: 12px;
+  color: var(--kadoo-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notif-item-time {
+  font-size: 11px;
+  color: var(--kadoo-muted);
+  opacity: 0.8;
+}
+
+.notif-item-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--kadoo-emerald);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+@media (max-width: 480px) {
+  .notif-dropdown {
+    width: calc(100vw - 24px);
+    right: -50px;
+  }
+}
+
+/* ── Mobile Drawer ── */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 260px;
+  height: 100vh;
+  background: var(--kadoo-surface-1);
+  box-shadow: -8px 0 30px rgba(11, 61, 46, 0.18);
+  z-index: 1200;
+  padding: calc(var(--nav-height) + 16px) 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: right 0.3s var(--ease-standard);
+  border-left: 1px solid var(--kadoo-border);
+}
+
+.mobile-drawer.open {
+  right: 0;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--kadoo-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--kadoo-muted);
+  text-decoration: none;
+  transition: color var(--duration-base) var(--ease-standard),
+              background var(--duration-base) var(--ease-standard);
+}
+
+.drawer-link:hover {
+  color: var(--kadoo-text);
+  background: var(--kadoo-surface-2);
+}
+
+.drawer-link.active {
+  color: var(--kadoo-text);
+  background: var(--kadoo-surface-2);
+}
+
+.drawer-signout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--kadoo-radius-pill);
+  border: 1px solid var(--kadoo-border);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--kadoo-error);
+  cursor: pointer;
+  margin-top: auto;
+  transition: background var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+  font-family: inherit;
+}
+
+.drawer-signout:hover {
+  background: rgba(192, 57, 43, 0.08);
+  border-color: var(--kadoo-error);
+}
+
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 61, 46, 0.35);
+  z-index: 1100;
+}
+
+.drawer-overlay.open {
+  display: block;
+}
+
+/* ── Bootstrap Forms Overrides ── */
+.form-control,
+.form-select {
+  background-color: var(--kadoo-surface-1) !important;
+  border: 1px solid var(--kadoo-border) !important;
+  color: var(--kadoo-text) !important;
+  border-radius: var(--kadoo-radius-md) !important;
+  padding: 10px 14px !important;
+  font-family: inherit !important;
+  transition: border-color var(--duration-base) var(--ease-standard),
+              background-color var(--duration-base) var(--ease-standard);
+}
+
+.form-control::placeholder {
+  color: var(--kadoo-muted) !important;
+  opacity: 0.8;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--kadoo-surface-1) !important;
+  border-color: var(--kadoo-emerald) !important;
+  box-shadow: 0 0 0 2px rgba(29, 158, 117, 0.18) !important;
+  color: var(--kadoo-text) !important;
+  outline: none !important;
+}
+
+/* ── Tables Overrides ── */
+.table {
+  color: var(--kadoo-text) !important;
+  border-color: var(--kadoo-border) !important;
+  background-color: transparent !important;
+}
+
+.table th {
+  background-color: var(--kadoo-surface-2) !important;
+  color: var(--kadoo-muted) !important;
+  font-weight: 700 !important;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 1.5px solid var(--kadoo-border) !important;
+  padding: 12px 16px !important;
+}
+
+.table td {
+  background-color: transparent !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--kadoo-border) !important;
+  vertical-align: middle;
+  color: var(--kadoo-text);
+}
+
+.table-hover tbody tr:hover td {
+  background-color: var(--kadoo-surface-2) !important;
+}
+
+/* ── Button Overrides ── */
+/* Primary — Emerald bg, Cream text, per brand guidelines section 06 */
+.btn-primary,
+.btn-success {
+  background-color: var(--kadoo-emerald) !important;
+  border: none !important;
+  color: var(--kadoo-bg) !important;
+  font-weight: 700 !important;
+  padding: 10px 24px !important;
+  border-radius: var(--kadoo-radius-pill) !important;
+  font-family: inherit !important;
+  transition: background-color var(--duration-base) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard) !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background-color: var(--kadoo-emerald-hover) !important;
+}
+
+.btn-primary:active,
+.btn-success:active {
+  transform: scale(0.97) !important;
+}
+
+.btn-primary:disabled,
+.btn-success:disabled {
+  background-color: var(--kadoo-surface-3) !important;
+  color: var(--kadoo-muted) !important;
+  transform: none !important;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline-primary {
+  border: 1px solid var(--kadoo-deep-forest) !important;
+  color: var(--kadoo-deep-forest) !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+  border-radius: var(--kadoo-radius-pill) !important;
+  font-family: inherit !important;
+  transition: background var(--duration-base) var(--ease-standard) !important;
+}
+
+.btn-outline-primary:hover {
+  background: var(--kadoo-surface-2) !important;
+}
+
+.btn-danger {
+  background-color: var(--kadoo-error) !important;
+  border: none !important;
+  color: var(--kadoo-bg) !important;
+  font-weight: 700 !important;
+  border-radius: var(--kadoo-radius-pill) !important;
+  font-family: inherit !important;
+  transition: background-color var(--duration-base) var(--ease-standard) !important;
+}
+
+.btn-danger:hover {
+  background-color: #a53224 !important;
+}
+
+.btn-danger:active {
+  transform: scale(0.97) !important;
+}
+
+.btn-outline-danger {
+  border: 1px solid var(--kadoo-error) !important;
+  color: var(--kadoo-error) !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+  border-radius: var(--kadoo-radius-pill) !important;
+}
+
+.btn-outline-danger:hover {
+  background: rgba(192, 57, 43, 0.08) !important;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+  border: 1px solid var(--kadoo-border) !important;
+  color: var(--kadoo-text) !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+  border-radius: var(--kadoo-radius-pill) !important;
+  font-family: inherit !important;
+  transition: border-color var(--duration-base) var(--ease-standard),
+              background var(--duration-base) var(--ease-standard) !important;
+}
+
+.btn-secondary:hover,
+.btn-outline-secondary:hover {
+  border-color: var(--kadoo-muted) !important;
+  background: var(--kadoo-surface-2) !important;
+}
+
+/* ── Modal Overrides (Bootstrap) ── */
+.modal-content {
+  background-color: var(--kadoo-surface-1) !important;
+  border: 1px solid var(--kadoo-border) !important;
+  border-radius: var(--kadoo-radius-lg) !important;
+  box-shadow: var(--shadow-elevated) !important;
+  color: var(--kadoo-text) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--kadoo-border) !important;
+  padding: 20px 24px !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--kadoo-border) !important;
+  padding: 16px 24px !important;
+}
+
+.modal-title {
+  font-family: 'Sora', 'Segoe UI', sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--kadoo-text) !important;
+}
+
+.btn-close {
+  filter: none !important;
+}
+
+/* ── Alert Overrides ── */
+.alert {
+  border-radius: var(--kadoo-radius-md) !important;
+  border: 1px solid transparent !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.alert-danger {
+  background-color: rgba(192, 57, 43, 0.1) !important;
+  border-color: rgba(192, 57, 43, 0.22) !important;
+  color: #8f2a1f !important;
+}
+
+.alert-success {
+  background-color: rgba(29, 158, 117, 0.1) !important;
+  border-color: rgba(29, 158, 117, 0.22) !important;
+  color: var(--kadoo-emerald-hover) !important;
+}
+
+.alert-warning {
+  background-color: rgba(201, 169, 97, 0.16) !important;
+  border-color: rgba(201, 169, 97, 0.35) !important;
+  color: #7a6329 !important;
+}
+
+/* ── Badges ── */
+.badge {
+  padding: 5px 10px !important;
+  border-radius: var(--kadoo-radius-sm) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px;
+}
+
+.badge.bg-teal-subtle {
+  background-color: rgba(29, 158, 117, 0.1) !important;
+  color: var(--kadoo-emerald) !important;
+}
+
+/* ── Global Utility Overrides ── */
+.text-muted {
+  color: var(--kadoo-muted) !important;
+}
+
+.text-dark {
+  color: var(--kadoo-text) !important;
+}
+
+/* ── Toast Notifications ── */
+.toast {
+  background-color: var(--kadoo-surface-1) !important;
+  color: var(--kadoo-text) !important;
+  border: 1px solid var(--kadoo-border) !important;
+  border-radius: var(--kadoo-radius-md) !important;
+  box-shadow: var(--shadow-elevated) !important;
+  padding: 12px 20px !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.toast.success {
+  border-left: 3px solid var(--kadoo-emerald) !important;
+}
+
+.toast.error {
+  border-left: 3px solid var(--kadoo-error) !important;
+}
+
+/* ── Responsive rules ── */
+@media (max-width: 768px) {
+  .topbar {
+    top: 12px;
+    padding: 6px 6px 6px 10px;
+    max-width: calc(100vw - 24px);
+  }
+  .nav-links {
+    display: none;
+  }
+  .btn-signout {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .user-name {
+    display: none;
+  }
+  .nav-right {
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-name {
+    display: none !important;
+  }
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

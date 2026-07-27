@@ -1,0 +1,22 @@
+# supabase/config.toml
+#
+# Minimal config — if you already have a config.toml from running
+# `supabase init`, merge this section into it rather than replacing it.
+
+[functions.paystack-webhook]
+verify_jwt = false
+# Paystack calls this directly, with no Supabase auth header — same
+# reason payfast-notify needed this below, back when PayFast was used.
+
+# create-paystack-payment IS called with the user's normal Supabase
+# session (via supabase.functions.invoke from the browser), so it keeps
+# default JWT verification — do not add a verify_jwt = false line for it.
+
+# ---------------------------------------------------------------
+# Below: unused now that this project uses Paystack, not PayFast. Kept
+# here (rather than deleted) only as a reminder to remove the
+# create-payfast-payment / payfast-notify function folders and this
+# section together, if you haven't already.
+# ---------------------------------------------------------------
+# [functions.payfast-notify]
+# verify_jwt = false

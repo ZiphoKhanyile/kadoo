@@ -1,0 +1,686 @@
+/* ══════════════════════════════════════════════════
+   Kadoo — My Chores Page Styles
+   Design System: Kadoo (Cream/Emerald/Deep Forest, Inter)
+   ══════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--kadoo-bg) !important;
+  color: var(--kadoo-text) !important;
+  padding-top: calc(var(--nav-height, 64px) + 24px) !important; /* clear the fixed full-width navbar */
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════════════
+   PAGE HERO
+   ══════════════════════════════════════════════════ */
+.page-hero {
+  background: var(--kadoo-surface-1) !important;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.08) !important;
+  padding: 32px 0 28px;
+  color: var(--kadoo-text);
+  margin-bottom: 28px;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.page-hero h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--kadoo-text);
+  margin: 0 0 4px;
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+.page-hero p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--kadoo-muted);
+  opacity: 1;
+}
+
+/* ── Stats Cards ── */
+.hero-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-pill {
+  background: var(--kadoo-surface-2);
+  border: 1px solid rgba(31, 41, 55, 0.08);
+  border-radius: 12px;
+  padding: 12px 20px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.stat-num {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--kadoo-text);
+  line-height: 1;
+}
+
+.stat-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6A6A6A;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════════════════════════
+   TAB ROW
+   ══════════════════════════════════════════════════ */
+.tab-row {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--kadoo-surface-1);
+  border: 1px solid rgba(31, 41, 55, 0.08);
+  border-radius: 16px;
+  padding: 10px 12px;
+  width: fit-content;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--kadoo-muted);
+  background: transparent;
+  border: 1px solid rgba(31, 41, 55, 0.2);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  border-color: var(--kadoo-text);
+  color: var(--kadoo-text);
+}
+
+.tab-btn.active {
+  background: var(--kadoo-emerald);
+  color: #000000;
+  border-color: var(--kadoo-emerald);
+  font-weight: 700;
+}
+
+.badge-count {
+  border-radius: 9999px;
+  font-size: 11px;
+  padding: 1px 7px;
+  font-weight: 700;
+}
+
+.tab-btn.active .badge-count {
+  background: #000000;
+  color: var(--kadoo-emerald);
+}
+
+.tab-btn:not(.active) .badge-count {
+  background: rgba(31, 41, 55, 0.12);
+  color: var(--kadoo-muted);
+}
+
+/* ══════════════════════════════════════════════════
+   CARD BOX
+   ══════════════════════════════════════════════════ */
+.card-box {
+  background: var(--kadoo-surface-1) !important;
+  border: 1px solid rgba(31, 41, 55, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(11, 61, 46, 0.10) !important;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.card-header-bar {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.08) !important;
+  background: var(--kadoo-surface-1) !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header-bar h6 {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--kadoo-text);
+  background: none !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+.header-sub {
+  font-size: 13px;
+  color: var(--kadoo-muted);
+  font-weight: 500;
+}
+
+/* Filter dropdown */
+.filter-select {
+  background: var(--kadoo-surface-2);
+  border: 1px solid rgba(31, 41, 55, 0.15);
+  border-radius: 9999px;
+  font-size: 13px;
+  padding: 5px 14px;
+  color: var(--kadoo-text);
+  cursor: pointer;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 150ms ease;
+  appearance: auto;
+}
+
+.filter-select:focus {
+  border-color: var(--kadoo-emerald);
+}
+
+.filter-select option {
+  background: var(--kadoo-surface-2);
+  color: var(--kadoo-text);
+}
+
+/* Card icon emoji container */
+.card-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.card-icon.teal  { background: rgba(29, 185, 84, 0.15); }
+.card-icon.gold  { background: rgba(212, 175, 55, 0.15); }
+.card-icon.green { background: rgba(29, 185, 84, 0.15); }
+
+/* ══════════════════════════════════════════════════
+   TABLE
+   ══════════════════════════════════════════════════ */
+.table-wrap { overflow-x: auto; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Table header */
+.data-table thead tr {
+  background: transparent !important;
+}
+
+.data-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6A6A6A;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.08);
+  white-space: nowrap;
+  background: transparent !important;
+}
+
+/* Table rows */
+.data-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.06);
+  vertical-align: middle;
+  color: var(--kadoo-text);
+  background: transparent !important;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background: rgba(31, 41, 55, 0.04) !important;
+}
+
+/* Product name cell */
+.prod-name {
+  font-weight: 600;
+  color: var(--kadoo-text);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════
+   STATUS BADGES
+   ══════════════════════════════════════════════════ */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* available */
+.badge-status.available {
+  background: rgba(29, 185, 84, 0.15);
+  color: var(--kadoo-emerald);
+}
+.badge-status.available::before { background: var(--kadoo-emerald); }
+
+/* sold */
+.badge-status.sold {
+  background: rgba(107, 114, 128, 0.15);
+  color: #9CA3AF;
+}
+.badge-status.sold::before { background: #9CA3AF; }
+
+/* hidden */
+.badge-status.hidden {
+  background: rgba(255, 165, 0, 0.12);
+  color: #FFA500;
+}
+.badge-status.hidden::before { background: #FFA500; }
+
+/* pending */
+.badge-status.pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #F59E0B;
+}
+.badge-status.pending::before { background: #F59E0B; }
+
+/* confirmed */
+.badge-status.confirmed {
+  background: rgba(59, 130, 246, 0.12);
+  color: #60A5FA;
+}
+.badge-status.confirmed::before { background: #60A5FA; }
+
+/* completed */
+.badge-status.completed {
+  background: rgba(29, 185, 84, 0.15);
+  color: var(--kadoo-emerald);
+}
+.badge-status.completed::before { background: var(--kadoo-emerald); }
+
+/* cancelled */
+.badge-status.cancelled {
+  background: rgba(241, 94, 108, 0.12);
+  color: #F15E6C;
+}
+.badge-status.cancelled::before { background: #F15E6C; }
+
+/* ══════════════════════════════════════════════════
+   ACTION BUTTONS (Bootstrap overrides for activity page)
+   ══════════════════════════════════════════════════ */
+
+/* Base for all small action buttons */
+.btn-sm {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  padding: 4px 12px !important;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease !important;
+  white-space: nowrap;
+}
+
+/* Edit — white outline */
+.btn-outline-dark {
+  border: 1px solid rgba(31, 41, 55, 0.2) !important;
+  color: var(--kadoo-text) !important;
+  background: transparent !important;
+}
+.btn-outline-dark:hover {
+  border-color: var(--kadoo-text) !important;
+  background: rgba(31, 41, 55, 0.06) !important;
+  color: var(--kadoo-text) !important;
+}
+
+/* Hide — amber outline */
+.btn-outline-warning {
+  border: 1px solid rgba(255, 165, 0, 0.4) !important;
+  color: #FFA500 !important;
+  background: transparent !important;
+}
+.btn-outline-warning:hover {
+  background: rgba(255, 165, 0, 0.08) !important;
+  border-color: #FFA500 !important;
+  color: #FFA500 !important;
+}
+
+/* Mark Sold / Relist — green outline */
+.btn-outline-success {
+  border: 1px solid rgba(29, 185, 84, 0.4) !important;
+  color: var(--kadoo-emerald) !important;
+  background: transparent !important;
+}
+.btn-outline-success:hover {
+  background: rgba(29, 185, 84, 0.08) !important;
+  border-color: var(--kadoo-emerald) !important;
+  color: var(--kadoo-emerald) !important;
+}
+
+/* Chat — blue outline → toned down for dark theme */
+.btn-outline-primary {
+  border: 1px solid rgba(96, 165, 250, 0.4) !important;
+  color: #60A5FA !important;
+  background: transparent !important;
+}
+.btn-outline-primary:hover {
+  background: rgba(96, 165, 250, 0.08) !important;
+  border-color: #60A5FA !important;
+  color: #60A5FA !important;
+}
+
+/* Complete — green filled */
+.btn-success {
+  background: var(--kadoo-emerald) !important;
+  border: none !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+.btn-success:hover {
+  background: #1ED760 !important;
+}
+
+/* Rate — amber */
+.btn-warning {
+  background: rgba(245, 158, 11, 0.15) !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+  color: #F59E0B !important;
+}
+.btn-warning:hover {
+  background: rgba(245, 158, 11, 0.25) !important;
+  color: #FBBF24 !important;
+}
+
+/* Report — red outline */
+.btn-outline-danger {
+  border: 1px solid rgba(241, 94, 108, 0.4) !important;
+  color: #F15E6C !important;
+  background: transparent !important;
+}
+.btn-outline-danger:hover {
+  background: rgba(241, 94, 108, 0.08) !important;
+  border-color: #F15E6C !important;
+  color: #F15E6C !important;
+}
+
+/* ── Icon button (legacy) ── */
+.action-wrap { display: flex; gap: 5px; align-items: center; }
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(31, 41, 55, 0.12);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+  color: var(--kadoo-text);
+}
+.icon-btn:hover { transform: scale(1.1); background: rgba(31, 41, 55, 0.08); }
+
+/* ──  Inline label buttons ── */
+.btn-report {
+  background: rgba(241, 94, 108, 0.08);
+  color: #F15E6C;
+  border: 1px solid rgba(241, 94, 108, 0.3);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+}
+.btn-report:hover { background: rgba(241, 94, 108, 0.15); }
+
+.btn-complete {
+  background: rgba(29, 185, 84, 0.12);
+  color: var(--kadoo-emerald);
+  border: 1px solid rgba(29, 185, 84, 0.3);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease;
+  font-family: 'Inter', sans-serif;
+}
+.btn-complete:hover { background: rgba(29, 185, 84, 0.2); }
+
+/* ══════════════════════════════════════════════════
+   EMPTY STATE
+   ══════════════════════════════════════════════════ */
+.empty-state {
+  text-align: center;
+  padding: 54px 24px;
+}
+
+.empty-state .icon {
+  font-size: 46px;
+  margin-bottom: 10px;
+  opacity: 0.35;
+}
+
+.empty-state p {
+  color: var(--kadoo-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* text-muted override for dark bg */
+.text-muted {
+  color: var(--kadoo-muted) !important;
+}
+
+/* ══════════════════════════════════════════════════
+   PANEL VISIBILITY
+   ══════════════════════════════════════════════════ */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ══════════════════════════════════════════════════
+   MODALS (activity-scoped overrides)
+   ══════════════════════════════════════════════════ */
+.modal-content {
+  background: var(--kadoo-surface-1) !important;
+  border: 1px solid rgba(31, 41, 55, 0.08) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(11, 61, 46, 0.16) !important;
+  color: var(--kadoo-text) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(31, 41, 55, 0.08) !important;
+  padding: 18px 22px 14px;
+}
+
+.modal-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--kadoo-text) !important;
+}
+
+.modal-body { padding: 18px 22px; }
+
+.modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid rgba(31, 41, 55, 0.08) !important;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kadoo-text);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  background: var(--kadoo-surface-2) !important;
+  border: 1px solid rgba(31, 41, 55, 0.15) !important;
+  color: var(--kadoo-text) !important;
+  border-radius: 12px !important;
+  font-size: 14px;
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 150ms ease;
+}
+
+.form-control::placeholder {
+  color: #6A6A6A !important;
+}
+
+.form-control:focus {
+  border-color: var(--kadoo-emerald) !important;
+  box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.15) !important;
+  outline: none;
+  background: var(--kadoo-surface-3) !important;
+}
+
+textarea.form-control { border-radius: 12px !important; }
+
+/* ══════════════════════════════════════════════════
+   SKELETON / LOADING
+   ══════════════════════════════════════════════════ */
+.skeleton-row td { padding: 16px; }
+
+.skeleton-cell {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--kadoo-surface-2) 25%, var(--kadoo-surface-3) 50%, var(--kadoo-surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* Bootstrap spinner override */
+.spinner-border.text-primary {
+  color: var(--kadoo-emerald) !important;
+  border-color: var(--kadoo-emerald) !important;
+  border-right-color: transparent !important;
+}
+
+/* ══════════════════════════════════════════════════
+   TOAST
+   ══════════════════════════════════════════════════ */
+.toast-wrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast-msg {
+  background: var(--kadoo-surface-2);
+  color: var(--kadoo-text);
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.10);
+  animation: slideIn 0.25s ease both, fadeOut 0.4s ease 2.8s both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(24px); }
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  body { padding-top: calc(var(--nav-height, 64px) + 16px) !important; }
+
+  .hero-stats { display: none; }
+
+  .tab-row {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tab-btn { padding: 7px 14px; font-size: 13px; }
+
+  .page-hero { padding: 22px 0 18px; }
+  .page-hero h4 { font-size: 20px; }
+
+  .prod-name { max-width: 110px; }
+}
+
+@media (max-width: 480px) {
+  .user-name { display: none; }
+  .tab-row { flex-wrap: wrap; }
+}
+/* ── Unread offer indicator (Posted tab) ─────────────────────── */
+.unread-offer-pill {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--kadoo-emerald);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+

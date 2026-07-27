@@ -1,0 +1,110 @@
+/* src/styles/brand.css — Kadoo Brand Foundation
+ *
+ * Source: Kadoo_Brand_Guidelines.docx v1.0, July 2026.
+ * Every new component should use these CSS variables rather than hardcoded
+ * hex values, so a future palette tweak is a one-file change.
+ *
+ * KNOWN GAP: ChoreFeed.jsx, ChoreDetail.jsx, MyChores.jsx, Wallet.jsx,
+ * Settings.jsx, Login.jsx, and Signup.jsx still carry hardcoded colors from
+ * their original UniMarket dark "Spotify" theme (#121212 backgrounds,
+ * #181818 cards) rather than these tokens. Navbar.jsx, PostChore.jsx, and
+ * the new Admin pages have been fully converted. Bringing the rest in line
+ * is flagged as follow-up work in HANDOFF_NOTES.md — this file is the
+ * target palette for that pass, not a claim that it's finished everywhere.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500&display=swap');
+
+:root {
+  /* Primary */
+  --kadoo-emerald: #1D9E75;
+  --kadoo-emerald-dark: #17825F;   /* hover/active state, not in guidelines but derived for interaction states */
+  --kadoo-deep-forest: #0B3D2E;
+
+  /* Secondary */
+  --kadoo-navy: #0C2340;
+  --kadoo-gold: #C9A961;           /* premium accents ONLY — badges, verified checks. Never a large fill. */
+
+  /* Neutrals */
+  --kadoo-cream: #F5F1E8;          /* primary app background, cards */
+  --kadoo-charcoal: #1F2937;       /* primary body text */
+  --kadoo-slate: #6B7280;          /* secondary/muted text, captions, borders */
+  --kadoo-white: #FFFFFF;
+
+  /* Fonts */
+  --kadoo-font-heading: 'Sora', 'Segoe UI', sans-serif;
+  --kadoo-font-body: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Semantic aliases — use these in component CSS so intent stays readable */
+  --kadoo-bg: var(--kadoo-cream);
+  --kadoo-surface: var(--kadoo-white);
+  --kadoo-text: var(--kadoo-charcoal);
+  --kadoo-text-muted: var(--kadoo-slate);
+  --kadoo-border: #E5E1D6;         /* derived: a cream-family border tone, not explicitly in guidelines */
+  --kadoo-accent: var(--kadoo-emerald);
+}
+
+h1, h2, h3, .kadoo-heading {
+  font-family: var(--kadoo-font-heading);
+}
+
+h1 { font-weight: 600; font-size: 36px; }   /* H1: SemiBold, 32-40px per guidelines */
+h2 { font-weight: 600; font-size: 26px; }   /* H2: SemiBold, 24-28px */
+h3 { font-weight: 500; font-size: 19px; }   /* H3: Medium, 18-20px */
+
+body, p, span, div, input, textarea, select, button {
+  font-family: var(--kadoo-font-body);
+}
+
+/* Primary CTA — Emerald fill, Cream text, per guidelines section 06 */
+.kadoo-btn-primary {
+  background-color: var(--kadoo-emerald);
+  color: var(--kadoo-cream);
+  border: none;
+  font-family: var(--kadoo-font-body);
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 10px 20px;
+  transition: background-color 0.15s ease;
+}
+.kadoo-btn-primary:hover {
+  background-color: var(--kadoo-emerald-dark);
+  color: var(--kadoo-cream);
+}
+
+/* Secondary — Deep Forest outline, Deep Forest text, transparent fill.
+   (Navy is reserved for later — badges, a verified tag, pricing-page
+   highlights — not baked into core layout/buttons.) */
+.kadoo-btn-secondary {
+  background-color: transparent;
+  color: var(--kadoo-deep-forest);
+  border: 1.5px solid var(--kadoo-deep-forest);
+  font-family: var(--kadoo-font-body);
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 9px 20px;
+}
+.kadoo-btn-secondary:hover {
+  background-color: var(--kadoo-deep-forest);
+  color: var(--kadoo-cream);
+}
+
+/* Verified/trust badge — Gold accent only, never a large fill */
+.kadoo-badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--kadoo-deep-forest);
+  background-color: rgba(201, 169, 97, 0.16);
+  border: 1px solid var(--kadoo-gold);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.kadoo-card {
+  background-color: var(--kadoo-surface);
+  border: 1px solid var(--kadoo-border);
+  border-radius: 16px;
+}

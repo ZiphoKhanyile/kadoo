@@ -1,0 +1,246 @@
+/* src/styles/admin.css — Kadoo Admin (sidebar layout) */
+
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--kadoo-bg);
+}
+
+/* ── Sidebar — Deep Forest per brand guidelines ("nav bar" — the admin
+   sidebar IS this app's nav in admin mode, so it gets the same treatment
+   as the public site's top bar), visually separating "admin mode" from
+   the Cream public-facing app. ── */
+.admin-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--kadoo-deep-forest, #0B3D2E);
+  padding: 20px 14px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 20px;
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--kadoo-bg);
+  border-bottom: 1px solid rgba(245, 241, 232, 0.1);
+  margin-bottom: 10px;
+}
+
+.admin-sidebar-logo {
+  height: 26px;
+  width: 26px;
+  border-radius: 7px;
+  background: var(--kadoo-emerald);
+  padding: 4px;
+}
+
+.admin-back-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 11px 12px;
+  border-radius: 10px;
+  color: rgba(245, 241, 232, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  border-top: 1px solid rgba(245, 241, 232, 0.1);
+  transition: color 0.15s ease;
+}
+
+.admin-back-link:hover {
+  color: var(--kadoo-bg);
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  color: rgba(245, 241, 232, 0.82);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-item .nav-icon-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-nav-item:hover {
+  background: rgba(245, 241, 232, 0.08);
+  color: #F5F1E8;
+}
+
+.admin-nav-item.active {
+  background: #1D9E75;
+  color: #F5F1E8;
+}
+
+.admin-nav-badge {
+  background: rgba(245, 241, 232, 0.18);
+  color: #F5F1E8;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 1px 8px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.admin-nav-item.active .admin-nav-badge {
+  background: rgba(245, 241, 232, 0.28);
+}
+
+/* ── Content area ── */
+.admin-content {
+  flex: 1;
+  padding: 32px 40px;
+  max-width: 1100px;
+}
+
+.admin-content h4 {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  color: var(--kadoo-text);
+  margin-bottom: 4px;
+}
+
+.admin-content .subtitle {
+  color: var(--kadoo-muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-card {
+  background: var(--kadoo-surface-1);
+  border: 1px solid var(--kadoo-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.admin-empty {
+  color: var(--kadoo-muted);
+  text-align: center;
+  padding: 40px 16px;
+}
+
+/* ── Users section ── */
+.admin-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--kadoo-surface-1);
+  border: 1px solid var(--kadoo-border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  margin-bottom: 20px;
+  max-width: 360px;
+  color: var(--kadoo-muted);
+}
+
+.admin-search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--kadoo-text);
+  width: 100%;
+  font-family: inherit;
+}
+
+.admin-user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-tag-pill {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kadoo-deep-forest, #0B3D2E);
+  color: var(--kadoo-bg);
+  vertical-align: middle;
+}
+
+.admin-tag-pill.admin-tag-verified {
+  background: var(--kadoo-emerald);
+}
+
+.admin-tag-pill.admin-tag-pending {
+  background: var(--kadoo-gold);
+  color: var(--kadoo-deep-forest, #0B3D2E);
+}
+
+.admin-status-label {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-status-label.status-active { color: var(--kadoo-emerald); }
+.admin-status-label.status-suspended { color: var(--kadoo-gold); }
+.admin-status-label.status-banned { color: var(--kadoo-error); }
+
+/* Mobile: sidebar collapses to a horizontal scroll strip rather than an
+   off-canvas drawer, keeping this simple since admin usage is low-volume
+   and mostly desktop. */
+@media (max-width: 768px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: 0;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .admin-sidebar-brand {
+    border-bottom: none;
+    border-right: 1px solid rgba(245, 241, 232, 0.1);
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .admin-back-link {
+    margin-top: 0;
+    border-top: none;
+    border-left: 1px solid rgba(245, 241, 232, 0.1);
+    flex-shrink: 0;
+  }
+  .admin-nav-item {
+    white-space: nowrap;
+  }
+  .admin-content {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,288 @@
+/* ==========================================================================
+   KADOO — POST A CHORE (multi-step wizard)
+   ========================================================================== */
+
+body {
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--kadoo-bg) !important;
+  color: var(--kadoo-text) !important;
+  padding-top: calc(var(--nav-height, 64px) + 24px) !important;
+}
+
+/* ── Main Container Card ── */
+.main-card {
+  max-width: 650px;
+  margin: 0 auto;
+  background: var(--kadoo-surface-1) !important;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid var(--kadoo-border);
+  box-shadow: var(--shadow-card);
+  color: var(--kadoo-text);
+}
+
+.main-card h4 {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 26px;
+  font-weight: 600 !important;
+  color: var(--kadoo-text);
+  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+}
+
+/* ── Wizard progress bar ── */
+.wizard-progress {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.wizard-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.wizard-step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--kadoo-surface-2);
+  color: var(--kadoo-muted);
+  border: 2px solid var(--kadoo-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 150ms ease;
+  z-index: 1;
+}
+
+.wizard-step.active .wizard-step-dot {
+  background: var(--kadoo-emerald);
+  border-color: var(--kadoo-emerald);
+  color: var(--kadoo-bg);
+}
+
+.wizard-step.done .wizard-step-dot {
+  background: var(--kadoo-emerald);
+  border-color: var(--kadoo-emerald);
+  color: var(--kadoo-bg);
+}
+
+.wizard-step-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--kadoo-muted);
+  margin-top: 6px;
+  text-align: center;
+  max-width: 90px;
+}
+
+.wizard-step.active .wizard-step-label,
+.wizard-step.done .wizard-step-label {
+  color: var(--kadoo-text);
+}
+
+.wizard-step-line {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--kadoo-border);
+  z-index: 0;
+}
+
+.wizard-step.done .wizard-step-line {
+  background: var(--kadoo-emerald);
+}
+
+/* ── Step Cards ── */
+.step-card {
+  background: var(--kadoo-bg) !important;
+  border: 1px solid var(--kadoo-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+/* ── Step Labels ── */
+.section-title {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kadoo-emerald);
+  margin-bottom: 16px;
+}
+
+/* ── Review step ── */
+.review-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--kadoo-border);
+  font-size: 14px;
+}
+.review-row:last-child { border-bottom: none; }
+.review-row span { color: var(--kadoo-muted); }
+.review-row strong { color: var(--kadoo-text); font-weight: 600; }
+
+/* ── Global Inputs / Selects / Textareas ── */
+.form-control,
+.form-select,
+textarea.form-control,
+input[type="time"].form-control,
+input[type="file"].form-control {
+  background: var(--kadoo-surface-1) !important;
+  border: 1px solid var(--kadoo-border) !important;
+  border-radius: 10px !important;
+  color: var(--kadoo-text) !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-family: 'Inter', sans-serif !important;
+  transition: border-color 150ms ease;
+  outline: none !important;
+}
+
+.form-control::placeholder,
+textarea.form-control::placeholder {
+  color: var(--kadoo-muted) !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea.form-control:focus {
+  background: var(--kadoo-surface-1) !important;
+  border-color: var(--kadoo-emerald) !important;
+  box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.15) !important;
+  color: var(--kadoo-text) !important;
+}
+
+.form-select option {
+  background: var(--kadoo-surface-1);
+  color: var(--kadoo-text);
+}
+
+/* ── File Input ── */
+input[type="file"].form-control {
+  padding: 14px 16px !important;
+  cursor: pointer;
+  border-style: dashed !important;
+  border-color: var(--kadoo-border) !important;
+  color: var(--kadoo-muted) !important;
+}
+
+input[type="file"].form-control::-webkit-file-upload-button {
+  background: var(--kadoo-emerald);
+  color: var(--kadoo-bg);
+  font-weight: 700;
+  font-size: 12px;
+  border: none;
+  border-radius: 9999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  margin-right: 12px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Slot Row ── */
+.slot-row-item {
+  background: var(--kadoo-surface-1) !important;
+  border: 1px solid var(--kadoo-border) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+}
+
+.slot-row-item .d-flex span {
+  color: var(--kadoo-muted) !important;
+}
+
+/* ── Buttons ── */
+.btn {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  transition: all 150ms ease !important;
+}
+
+.btn-success {
+  background: var(--kadoo-emerald) !important;
+  border: none !important;
+  color: var(--kadoo-bg) !important;
+  font-weight: 700 !important;
+}
+.btn-success:hover { background: var(--kadoo-emerald-hover) !important; }
+.btn-success:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed;
+}
+
+.btn-outline-secondary {
+  background: transparent !important;
+  border: 1px solid var(--kadoo-border) !important;
+  color: var(--kadoo-text) !important;
+}
+.btn-outline-secondary:hover {
+  border-color: var(--kadoo-muted) !important;
+  background: var(--kadoo-surface-2) !important;
+}
+
+.btn-outline-danger {
+  background: transparent !important;
+  border: 1px solid rgba(192, 57, 43, 0.4) !important;
+  color: var(--kadoo-error) !important;
+}
+.btn-outline-danger:hover {
+  background: rgba(192, 57, 43, 0.08) !important;
+}
+
+/* Toast */
+.toast {
+  background: var(--kadoo-surface-1) !important;
+  color: var(--kadoo-text) !important;
+  border: 1px solid var(--kadoo-border) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.toast.success { border-left: 3px solid var(--kadoo-emerald) !important; }
+.toast.error   { border-left: 3px solid var(--kadoo-error) !important; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .main-card { padding: 20px !important; }
+  .step-card { padding: 14px !important; }
+  .wizard-step-label { display: none; }
+}
+
+/* ── Payment info box (Review step) ─────────────────────────── */
+.payment-info-box {
+  background: rgba(29, 158, 117, 0.08);
+  border: 1px solid rgba(29, 158, 117, 0.25);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.payment-info-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kadoo-text);
+  margin-bottom: 8px;
+}
+
+.payment-info-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--kadoo-muted);
+  line-height: 1.6;
+}
+
+.payment-info-list li {
+  margin-bottom: 4px;
+}
