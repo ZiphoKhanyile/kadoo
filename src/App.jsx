@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './components/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
@@ -7,6 +7,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { Login } from './pages/Login';
 import { Signup } from './pages/Signup';
 import { Landing } from './pages/Landing';
+import { NotFound } from './pages/NotFound';
 import { ChoreFeed } from './pages/ChoreFeed';
 import { PostChore } from './pages/PostChore';
 import { ChoreDetail } from './pages/ChoreDetail';
@@ -91,7 +92,7 @@ function App() {
           {/* Payouts is now a section inside /admin, not its own route */}
 
           {/* Redirect all unmatched routes to ChoreFeed (resolved dynamically by Auth check) */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </AuthProvider>
     </Router>

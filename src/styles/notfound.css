@@ -1,0 +1,95 @@
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kadoo-deep-forest, #0B3D2E);
+  padding: 24px;
+  font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.notfound-card {
+  background: var(--kadoo-bg, #F5F1E8);
+  border-radius: 20px;
+  padding: 48px 40px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.notfound-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--kadoo-deep-forest, #0B3D2E);
+  margin-bottom: 28px;
+}
+
+.notfound-logo-mark {
+  height: 24px;
+  width: 24px;
+  border-radius: 7px;
+  background: var(--kadoo-emerald, #1D9E75);
+  padding: 4px;
+}
+
+.notfound-card h1 {
+  font-family: 'Sora', 'Segoe UI', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--kadoo-emerald, #1D9E75);
+  margin: 0 0 4px;
+  line-height: 1;
+}
+
+.notfound-card h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--kadoo-text, #1F2937);
+  margin: 0 0 12px;
+}
+
+.notfound-card p {
+  font-size: 14px;
+  color: var(--kadoo-muted, #6B7280);
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.notfound-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notfound-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kadoo-emerald, #1D9E75);
+  color: var(--kadoo-bg, #F5F1E8);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.notfound-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--kadoo-deep-forest, #0B3D2E);
+  border: 1.5px solid var(--kadoo-deep-forest, #0B3D2E);
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
