@@ -8,6 +8,8 @@ import { RatingModal } from '../components/RatingModal';
 import { startPaystackPayment } from '../utils/paystack';
 import '../styles/chorefeed.css';
 
+const uniqueFileSuffix = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
 /**
  * ChoreDetail — the accept/pay/complete lifecycle hub for a single chore.
  *
@@ -43,6 +45,69 @@ export const ChoreDetail = () => {
 
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState({ show: false, msg: '', type: 'info' });
+
+  /* ─── Completion photo evidence ─── */
+  const [completionPhotos, setCompletionPhotos] = useState([]); // existing uploaded rows
+  const [newPhotoFiles, setNewPhotoFiles] = useState([]);       // files picked, not yet uploaded
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
+
+  /* ─── Fee transparency + auto-release grace period ─── */
+  const [commissionRate, setCommissionRate] = useState(0.15);
+  const [autoReleaseHours, setAutoReleaseHours] = useState(72);
+
+  useEffect(() => {
+    supabase.from('admin_settings').select('key, value').in('key', ['commission_rate', 'auto_release_hours'])
+      .then(({ data }) => {
+        if (!data) return;
+        const rate = data.find(r => r.key === 'commission_rate');
+        const hours = data.find(r => r.key === 'auto_release_hours');
+        if (rate) setCommissionRate(parseFloat(rate.value));
+        if (hours) setAutoReleaseHours(parseFloat(hours.value));
+      });
+  }, []);
+
+  const loadCompletionPhotos = useCallback(async () => {
+    const { data } = await supabase
+      .from('chore_completion_photos')
+      .select('photo_id, storage_path')
+      .eq('chore_id', choreId)
+      .order('created_at', { ascending: true });
+    setCompletionPhotos(data || []);
+  }, [choreId]);
+
+  useEffect(() => { loadCompletionPhotos(); }, [loadCompletionPhotos]);
+
+  const uploadCompletionPhotos = async () => {
+    if (newPhotoFiles.length === 0) return;
+    setUploadingPhotos(true);
+    try {
+      for (const file of newPhotoFiles) {
+        const ext = file.name.split('.').pop();
+        const path = `${choreId}/${uniqueFileSuffix()}.${ext}`;
+        const { error: uploadErr } = await supabase.storage
+          .from('completion-photos')
+          .upload(path, file, { contentType: file.type });
+        if (uploadErr) throw uploadErr;
+
+        const { error: insertErr } = await supabase.from('chore_completion_photos').insert({
+          chore_id: choreId,
+          storage_path: path,
+          uploaded_by: user.profile_id,
+        });
+        if (insertErr) throw insertErr;
+      }
+      setNewPhotoFiles([]);
+      await loadCompletionPhotos();
+      showToast('Photos uploaded.', 'success');
+    } catch (err) {
+      showToast(err.message || 'Failed to upload photos.', 'error');
+    } finally {
+      setUploadingPhotos(false);
+    }
+  };
+
+  const publicPhotoUrl = (path) =>
+    supabase.storage.from('completion-photos').getPublicUrl(path).data.publicUrl;
 
   const showToast = (msg, type = 'info') => {
     setToast({ show: true, msg, type });
@@ -202,6 +267,10 @@ export const ChoreDetail = () => {
 
   // ── Tasker: mark done ──────────────────────
   const markDone = async () => {
+    if (completionPhotos.length === 0) {
+      showToast('Upload at least one photo showing the completed job first.', 'error');
+      return;
+    }
     setBusy(true);
     try {
       const { error: err } = await supabase.rpc('mark_chore_done', { p_chore_id: choreId });
@@ -397,6 +466,11 @@ export const ChoreDetail = () => {
               <>
                 <p>You accepted an offer of <strong>R{chore.agreed_amount.toFixed(2)}</strong> from {counterpartName}.
                    Pay now to confirm the chore and let the tasker start.</p>
+                <div className="fee-breakdown-box">
+                  <div><span>Job amount</span><span>R{chore.agreed_amount.toFixed(2)}</span></div>
+                  <div><span>Kado platform fee ({(commissionRate * 100).toFixed(0)}%)</span><span>−R{(chore.agreed_amount * commissionRate).toFixed(2)}</span></div>
+                  <div className="fee-breakdown-total"><span>Tasker receives</span><span>R{(chore.agreed_amount * (1 - commissionRate)).toFixed(2)}</span></div>
+                </div>
                 <button className="btn btn-success" disabled={busy} onClick={payNow}>
                   {busy ? 'Redirecting to Paystack…' : `Pay R${chore.agreed_amount.toFixed(2)} via Paystack`}
                 </button>
@@ -411,11 +485,39 @@ export const ChoreDetail = () => {
         {chore.status === 'in_progress' && (
           <div className="step-card">
             <div className="section-title">Chore In Progress</div>
-            <p>Payment is held. {isTasker ? 'Once you\'ve finished, mark it done below.' : `${counterpartName} is working on this.`}</p>
+            <p>Payment is held. {isTasker ? 'Upload a photo showing the finished job, then mark it done.' : `${counterpartName} is working on this.`}</p>
+
             {isTasker && (
-              <button className="btn btn-success btn-sm" disabled={busy} onClick={markDone}>
-                Mark Chore Done
-              </button>
+              <>
+                <div className="completion-photo-grid">
+                  {completionPhotos.map(p => (
+                    <img key={p.photo_id} src={publicPhotoUrl(p.storage_path)} alt="Completed job" className="completion-photo-thumb" />
+                  ))}
+                </div>
+
+                {completionPhotos.length < 3 && (
+                  <div className="d-flex gap-2 align-items-center flex-wrap mt-2 mb-2">
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png"
+                      multiple
+                      className="form-control form-control-sm"
+                      style={{ maxWidth: '260px' }}
+                      onChange={(e) => setNewPhotoFiles(Array.from(e.target.files).slice(0, 3 - completionPhotos.length))}
+                    />
+                    <button className="btn btn-outline-secondary btn-sm" disabled={newPhotoFiles.length === 0 || uploadingPhotos} onClick={uploadCompletionPhotos}>
+                      {uploadingPhotos ? 'Uploading…' : `Upload ${newPhotoFiles.length || ''} Photo${newPhotoFiles.length === 1 ? '' : 's'}`}
+                    </button>
+                  </div>
+                )}
+
+                <button className="btn btn-success btn-sm" disabled={busy || completionPhotos.length === 0} onClick={markDone}>
+                  Mark Chore Done
+                </button>
+                {completionPhotos.length === 0 && (
+                  <p className="text-muted mt-1" style={{ fontSize: '12px' }}>Upload at least 1 photo (up to 3) before you can mark this done.</p>
+                )}
+              </>
             )}
           </div>
         )}
@@ -424,9 +526,27 @@ export const ChoreDetail = () => {
         {chore.status === 'awaiting_confirmation' && (
           <div className="step-card">
             <div className="section-title">Awaiting Your Confirmation</div>
+
+            {completionPhotos.length > 0 && (
+              <div className="completion-photo-grid mb-2">
+                {completionPhotos.map(p => (
+                  <img key={p.photo_id} src={publicPhotoUrl(p.storage_path)} alt="Completed job" className="completion-photo-thumb" />
+                ))}
+              </div>
+            )}
+
             {isPoster ? (
               <>
                 <p>{counterpartName} marked this chore as done. Confirm to release payment, or raise a dispute if something's wrong.</p>
+                <div className="fee-breakdown-box">
+                  <div><span>Job amount</span><span>R{chore.agreed_amount.toFixed(2)}</span></div>
+                  <div><span>Kado platform fee ({(commissionRate * 100).toFixed(0)}%)</span><span>−R{(chore.agreed_amount * commissionRate).toFixed(2)}</span></div>
+                  <div className="fee-breakdown-total"><span>Tasker receives</span><span>R{(chore.agreed_amount * (1 - commissionRate)).toFixed(2)}</span></div>
+                </div>
+                <p className="text-muted" style={{ fontSize: '12px' }}>
+                  If you don't respond within {autoReleaseHours} hours of {counterpartName} marking this done, payment
+                  releases to them automatically.
+                </p>
                 <div className="d-flex gap-2">
                   <button className="btn btn-success btn-sm" disabled={busy} onClick={confirmCompletion}>
                     Confirm &amp; Release Payment
@@ -444,7 +564,10 @@ export const ChoreDetail = () => {
                 )}
               </>
             ) : (
-              <p>Waiting on {counterpartName} to confirm the chore is done and release payment.</p>
+              <p>
+                Waiting on {counterpartName} to confirm the chore is done and release payment.
+                If they don't respond within {autoReleaseHours} hours, it releases automatically.
+              </p>
             )}
           </div>
         )}

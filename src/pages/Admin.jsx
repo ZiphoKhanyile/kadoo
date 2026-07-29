@@ -10,6 +10,7 @@ import {
   IconArrowLeft,
   IconSearch,
   IconStar,
+  IconReportMoney,
 } from '@tabler/icons-react';
 import '../styles/admin.css';
 
@@ -54,6 +55,16 @@ export const Admin = () => {
   const [savingPrice, setSavingPrice] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const [allTransactions, setAllTransactions] = useState([]);
+  const [revenueSummary, setRevenueSummary] = useState(null);
+  const [financialSummaries, setFinancialSummaries] = useState([]);
+  const [commissionRate, setCommissionRate] = useState('');
+  const [savingCommission, setSavingCommission] = useState(false);
+  const [autoReleaseHours, setAutoReleaseHours] = useState('');
+  const [savingGracePeriod, setSavingGracePeriod] = useState(false);
+  const [processingAutoRelease, setProcessingAutoRelease] = useState(false);
+  const [transactionSearch, setTransactionSearch] = useState('');
+
   const [userSearch, setUserSearch] = useState('');
 
   const [busyId, setBusyId] = useState(null);
@@ -80,6 +91,10 @@ export const Admin = () => {
         { data: historyRows },
         { data: badgeRows },
         { data: priceRow },
+        { data: transactionRows },
+        { data: revenueRows },
+        { data: financialRows },
+        { data: settingsRows },
       ] = await Promise.all([
         supabase
           .from('chores')
@@ -131,6 +146,20 @@ export const Admin = () => {
           .select('value')
           .eq('key', 'badge_monthly_price')
           .single(),
+        supabase
+          .from('payments')
+          .select(`
+            payment_id, chore_id, amount_gross, commission_amt, payout_amount, status, gateway, created_at,
+            chore:chore_id ( title, poster:poster_id ( first_name, last_name ), tasker:tasker_id ( first_name, last_name ) )
+          `)
+          .order('created_at', { ascending: false })
+          .limit(200),
+        supabase.rpc('admin_get_revenue_summary'),
+        supabase.rpc('admin_get_profile_financial_summary'),
+        supabase
+          .from('admin_settings')
+          .select('key, value')
+          .in('key', ['commission_rate', 'auto_release_hours']),
       ]);
       setPendingChores(chores || []);
       setOpenDisputes(disputes || []);
@@ -140,6 +169,15 @@ export const Admin = () => {
       setPayoutHistory(historyRows || []);
       setPendingBadges(badgeRows || []);
       if (priceRow) setBadgePrice(priceRow.value);
+      setAllTransactions(transactionRows || []);
+      setRevenueSummary(revenueRows?.[0] || null);
+      setFinancialSummaries(financialRows || []);
+      if (settingsRows) {
+        const commission = settingsRows.find(r => r.key === 'commission_rate');
+        const grace = settingsRows.find(r => r.key === 'auto_release_hours');
+        if (commission) setCommissionRate(commission.value);
+        if (grace) setAutoReleaseHours(grace.value);
+      }
     } catch (err) {
       console.error('Error loading admin data:', err);
     } finally {
@@ -399,7 +437,69 @@ export const Admin = () => {
     }
   };
 
+  const saveCommissionRate = async () => {
+    const rate = parseFloat(commissionRate);
+    if (isNaN(rate) || rate < 0 || rate > 1) {
+      showToast('Enter a rate between 0 and 1 (e.g. 0.15 for 15%).', 'error');
+      return;
+    }
+    setSavingCommission(true);
+    try {
+      const { error } = await supabase.from('admin_settings').update({ value: rate.toString() }).eq('key', 'commission_rate');
+      if (error) throw error;
+      showToast('Commission rate updated.', 'success');
+    } catch (err) {
+      showToast(err.message || 'Failed to update rate.', 'error');
+    } finally {
+      setSavingCommission(false);
+    }
+  };
+
+  const saveGracePeriod = async () => {
+    const hours = parseFloat(autoReleaseHours);
+    if (isNaN(hours) || hours <= 0) {
+      showToast('Enter a valid number of hours.', 'error');
+      return;
+    }
+    setSavingGracePeriod(true);
+    try {
+      const { error } = await supabase.from('admin_settings').update({ value: hours.toString() }).eq('key', 'auto_release_hours');
+      if (error) throw error;
+      showToast('Auto-release grace period updated.', 'success');
+    } catch (err) {
+      showToast(err.message || 'Failed to update grace period.', 'error');
+    } finally {
+      setSavingGracePeriod(false);
+    }
+  };
+
+  // Manual fallback — the SQL migration attempts to schedule this hourly
+  // via pg_cron, but that extension isn't available on every Supabase
+  // plan. This button lets an admin run it on demand either way.
+  const processAutoReleaseNow = async () => {
+    setProcessingAutoRelease(true);
+    try {
+      const { data, error } = await supabase.rpc('auto_release_stale_confirmations');
+      if (error) throw error;
+      showToast(`Processed — ${data ?? 0} chore(s) auto-released.`, 'success');
+      loadAll();
+    } catch (err) {
+      showToast(err.message || 'Failed to process auto-releases.', 'error');
+    } finally {
+      setProcessingAutoRelease(false);
+    }
+  };
+
   const totalPending = pendingPayouts.reduce((sum, r) => sum + Number(r.amount), 0);
+
+  const filteredTransactions = useMemo(() => {
+    const q = transactionSearch.trim().toLowerCase();
+    if (!q) return allTransactions;
+    return allTransactions.filter(t =>
+      `${t.chore?.title} ${t.chore?.poster?.first_name} ${t.chore?.poster?.last_name} ${t.chore?.tasker?.first_name} ${t.chore?.tasker?.last_name}`
+        .toLowerCase().includes(q)
+    );
+  }, [allTransactions, transactionSearch]);
 
   const NAV_ITEMS = [
     { key: 'chores', label: 'Chore Approvals', icon: IconClipboardCheck, count: pendingChores.length },
@@ -408,6 +508,7 @@ export const Admin = () => {
     { key: 'verification', label: 'Identity Verification', icon: IconShieldCheck, count: pendingVerifications.length },
     { key: 'payouts', label: 'Payouts', icon: IconWallet, count: pendingPayouts.length },
     { key: 'badges', label: 'Badge Requests', icon: IconStar, count: pendingBadges.length },
+    { key: 'transactions', label: 'Transactions', icon: IconReportMoney, count: null },
   ];
 
   return (
@@ -564,6 +665,16 @@ export const Admin = () => {
                   <div style={{ fontSize: '13px', color: 'var(--kadoo-muted)' }}>
                     {u.email} · {u.role} · <span className={`admin-status-label status-${u.account_status}`}>{u.account_status}</span>
                   </div>
+                  {(() => {
+                    const fin = financialSummaries.find(f => f.profile_id === u.profile_id);
+                    if (!fin || (Number(fin.total_paid_as_poster) === 0 && Number(fin.total_earned_as_tasker) === 0)) return null;
+                    return (
+                      <div style={{ fontSize: '12px', color: 'var(--kadoo-muted)', marginTop: '2px' }}>
+                        {Number(fin.total_paid_as_poster) > 0 && <>Paid: R{Number(fin.total_paid_as_poster).toFixed(2)} </>}
+                        {Number(fin.total_earned_as_tasker) > 0 && <>· Earned: R{Number(fin.total_earned_as_tasker).toFixed(2)}</>}
+                      </div>
+                    );
+                  })()}
                 </div>
                 <div className="d-flex gap-2 flex-wrap">
                   {u.bank_statement_path && (
@@ -797,6 +908,102 @@ export const Admin = () => {
                 <button className="btn btn-success btn-sm" disabled={busyId === b.subscription_id} onClick={() => activateBadge(b.subscription_id)}>
                   Confirm Payment &amp; Activate
                 </button>
+              </div>
+            ))}
+          </>
+        )}
+
+        {/* ───────────── Transactions ───────────── */}
+        {section === 'transactions' && (
+          <>
+            <h4>Transactions</h4>
+            <p className="subtitle">Every payment on the platform — no blind spots.</p>
+
+            {revenueSummary && (
+              <div className="admin-revenue-cards mb-4">
+                <div className="admin-revenue-card">
+                  <span className="admin-revenue-label">Total Volume</span>
+                  <span className="admin-revenue-value">R{Number(revenueSummary.total_volume).toFixed(2)}</span>
+                </div>
+                <div className="admin-revenue-card">
+                  <span className="admin-revenue-label">Platform Revenue</span>
+                  <span className="admin-revenue-value">R{Number(revenueSummary.total_commission_earned).toFixed(2)}</span>
+                </div>
+                <div className="admin-revenue-card">
+                  <span className="admin-revenue-label">Paid to Taskers</span>
+                  <span className="admin-revenue-value">R{Number(revenueSummary.total_paid_to_taskers).toFixed(2)}</span>
+                </div>
+                <div className="admin-revenue-card">
+                  <span className="admin-revenue-label">Completed Transactions</span>
+                  <span className="admin-revenue-value">{revenueSummary.completed_transaction_count}</span>
+                </div>
+              </div>
+            )}
+
+            <div className="admin-card mb-3">
+              <div className="section-title mb-2">Platform Settings</div>
+              <div className="d-flex gap-4 flex-wrap">
+                <div className="d-flex gap-2 align-items-center">
+                  <span style={{ fontSize: '13px' }}>Commission rate</span>
+                  <input type="text" className="form-control" style={{ maxWidth: '90px' }}
+                    value={commissionRate} onChange={(e) => setCommissionRate(e.target.value)} />
+                  <button className="btn btn-outline-secondary btn-sm" disabled={savingCommission} onClick={saveCommissionRate}>
+                    {savingCommission ? 'Saving…' : 'Save'}
+                  </button>
+                  <span style={{ fontSize: '11px', color: 'var(--kadoo-muted)' }}>e.g. 0.15 = 15%</span>
+                </div>
+                <div className="d-flex gap-2 align-items-center">
+                  <span style={{ fontSize: '13px' }}>Auto-release after</span>
+                  <input type="text" className="form-control" style={{ maxWidth: '80px' }}
+                    value={autoReleaseHours} onChange={(e) => setAutoReleaseHours(e.target.value)} />
+                  <span style={{ fontSize: '13px' }}>hours</span>
+                  <button className="btn btn-outline-secondary btn-sm" disabled={savingGracePeriod} onClick={saveGracePeriod}>
+                    {savingGracePeriod ? 'Saving…' : 'Save'}
+                  </button>
+                </div>
+              </div>
+              <div className="mt-3">
+                <button className="btn btn-outline-secondary btn-sm" disabled={processingAutoRelease} onClick={processAutoReleaseNow}>
+                  {processingAutoRelease ? 'Processing…' : 'Process Overdue Auto-Releases Now'}
+                </button>
+                <span style={{ fontSize: '11px', color: 'var(--kadoo-muted)', marginLeft: '8px' }}>
+                  Runs automatically hourly if pg_cron is enabled on this project — use this if it isn't, or to check right now.
+                </span>
+              </div>
+            </div>
+
+            <div className="admin-search-box">
+              <IconSearch size={16} strokeWidth={2} />
+              <input
+                type="text"
+                placeholder="Search by chore, poster, or tasker…"
+                value={transactionSearch}
+                onChange={(e) => setTransactionSearch(e.target.value)}
+              />
+            </div>
+
+            {filteredTransactions.length === 0 && (
+              <div className="admin-empty">No transactions yet.</div>
+            )}
+            {filteredTransactions.map(t => (
+              <div key={t.payment_id} className="admin-card">
+                <div className="d-flex justify-content-between align-items-start">
+                  <div>
+                    <strong>{t.chore?.title || 'Untitled chore'}</strong>
+                    <div style={{ fontSize: '12px', color: 'var(--kadoo-muted)' }}>
+                      {t.chore?.poster?.first_name} {t.chore?.poster?.last_name} → {t.chore?.tasker?.first_name} {t.chore?.tasker?.last_name}
+                      {' '}· {t.gateway} · {new Date(t.created_at).toLocaleString()}
+                    </div>
+                  </div>
+                  <span className={`badge ${t.status === 'complete' ? 'bg-success' : t.status === 'failed' ? 'bg-danger' : 'bg-secondary'}`}>
+                    {t.status}
+                  </span>
+                </div>
+                <div className="fee-breakdown-box mt-2">
+                  <div><span>Job amount</span><span>R{Number(t.amount_gross).toFixed(2)}</span></div>
+                  <div><span>Platform fee</span><span>R{t.commission_amt != null ? Number(t.commission_amt).toFixed(2) : '—'}</span></div>
+                  <div className="fee-breakdown-total"><span>Tasker payout</span><span>{t.payout_amount != null ? `R${Number(t.payout_amount).toFixed(2)}` : '—'}</span></div>
+                </div>
               </div>
             ))}
           </>
