@@ -89,6 +89,6 @@ supabase secrets set PAYSTACK_SECRET_KEY=... SITE_URL=https://your-site
 
 ## Status
 
-Working end to end against a real Supabase project: signup, posting, offers, the payment lifecycle, wallet and admin. The project was started from the UniMarket v2 codebase and rebuilt around the chore lifecycle. See `HANDOFF_NOTES.md` for the history of what was ported and why.
+Working end to end against a real Supabase project: signup, posting, offers, the payment lifecycle, wallet and admin. See `HANDOFF_NOTES.md` for the history of what was ported and why.
 
 <div align="center"><sub>Built by <a href="https://github.com/ZiphoKhanyile">Zipho Khanyile</a> · Durban, South Africa</sub></div>
